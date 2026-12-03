@@ -1,4 +1,5 @@
 # Okana: syncs Jira data every hour and publishes the app to GitHub Pages.
+# Synced data is published to the site only. It is not committed to the repository.
 # Runs on every push to main, every hour, and on demand (Actions tab > "Okana sync and deploy" > Run workflow).
 name: Okana sync and deploy
 
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write    # to save the synced data/jira.json back to the repository
+  contents: read     # read the code only; nothing is committed back
   pages: write       # to publish GitHub Pages
   id-token: write    # required by the Pages deploy action
 
@@ -31,8 +32,23 @@ jobs:
         with:
           node-version: 20
 
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Restore last published data
+        # Starts from the live site's copy, so burndown history keeps building
+        # and the site keeps its last good data if Jira is down.
+        run: |
+          mkdir -p data
+          for f in jira.json jira-history.json; do
+            if curl -fsSL "${{ steps.pages.outputs.base_url }}/data/$f" -o "/tmp/$f"; then
+              mv "/tmp/$f" "data/$f"; echo "Restored $f"
+            else
+              echo "No published $f yet"
+            fi
+          done
+
       - name: Sync Jira
-        if: github.event_name != 'push'
         continue-on-error: true   # if Jira is down, still publish the site with the last good data
         env:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
@@ -42,21 +58,6 @@ jobs:
           JIRA_BOARD_ID: ${{ vars.JIRA_BOARD_ID }}
           JIRA_POINTS_FIELD: ${{ vars.JIRA_POINTS_FIELD }}
         run: node scripts/fetch-jira.mjs
-
-      - name: Save synced data
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "okana-bot"
-          git config user.email "okana-bot@users.noreply.github.com"
-          if [ -d data ]; then git add data; fi
-          if git diff --cached --quiet; then
-            echo "No data changes."
-          else
-            git commit -m "Sync Jira data"
-            git push
-          fi
-
-      - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
