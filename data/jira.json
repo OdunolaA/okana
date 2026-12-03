@@ -1,14 +1,23 @@
 {
-  "fetchedAt": "2026-11-21T11:22:29.521Z",
+  "fetchedAt": "2026-12-03T10:57:20.364Z",
   "projectKey": "ATLAS",
   "boardId": "1",
   "sprint": {
     "number": 1,
     "goal": "SCRUM Sprint 1",
-    "day": 6,
+    "state": "active",
+    "day": 14,
     "length": 14,
     "total": 18,
     "remaining": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
       16,
       16,
       16,
@@ -101,13 +110,13 @@
     "bugFlow": {
       "week": {
         "labels": [
+          "Fri",
+          "Sat",
           "Sun",
           "Mon",
           "Tue",
           "Wed",
-          "Thu",
-          "Fri",
-          "Sat"
+          "Thu"
         ],
         "opened": [
           0,
@@ -130,15 +139,15 @@
       },
       "month": {
         "labels": [
-          "25 Oct",
-          "1 Nov",
-          "8 Nov",
-          "15 Nov"
+          "6 Nov",
+          "13 Nov",
+          "20 Nov",
+          "27 Nov"
         ],
         "opened": [
           0,
-          0,
           5,
+          0,
           0
         ],
         "closed": [
@@ -150,14 +159,14 @@
       },
       "quarter": {
         "labels": [
-          "Sept",
           "Oct",
-          "Nov"
+          "Nov",
+          "Dec"
         ],
         "opened": [
           0,
-          0,
-          5
+          5,
+          0
         ],
         "closed": [
           0,
@@ -192,7 +201,7 @@
       "recent": []
     },
     "backlog": {
-      "items": 12,
+      "items": 9,
       "old": 0
     }
   }
